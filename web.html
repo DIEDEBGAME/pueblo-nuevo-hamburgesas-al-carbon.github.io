@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricas Hamburguesas - Menú</title>
+    <style>
+        :root {
+            --bg-color: #111;
+            --card-bg: #222;
+            --text-color: #fff;
+            --primary-color: #ff6a00;
+            --accent-color: #e60000;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #000;
+            padding: 20px;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--accent-color);
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            width: 300px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.8em;
+        }
+
+        .card p {
+            font-size: 0.9em;
+            color: #ccc;
+            line-height: 1.4;
+            height: 80px;
+        }
+
+        .price {
+            font-size: 1.5em !important;
+            color: #fff !important;
+            font-weight: bold;
+            margin: 15px 0;
+            background-color: var(--accent-color);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #e65c00;
+        }
+
+        /* Sección del Carrito y Envío */
+        .order-section {
+            background-color: #1a1a1a;
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px dashed var(--primary-color);
+        }
+
+        .order-section h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        #cart-items {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        #cart-items li {
+            font-size: 1.2em;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .total {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background-color: #222;
+            color: #fff;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+        }
+
+        .empty-cart {
+            color: #777;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ricas Hamburguesas</h1>
+    </header>
+
+    <main>
+        <div class="menu-container">
+            <div class="card">
+                <img src="descarga (1).jpg" alt="Hamburguesa Clásica">
+                <div class="card-content">
+                    <h2>Clásica</h2>
+                    <p>Deliciosa carne casera cocida al carbón, tomate, cebolla, lechuga, queso de hebra, queso amarillo y papas.</p>
+                    <div class="price">$100 MXN</div>
+                    <button onclick="agregarAlCarrito('Clásica', 100)">Añadir a la orden</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="descarga (2).jpg" alt="Hamburguesa Hawaiana">
+                <div class="card-content">
+                    <h2>Hawaiana</h2>
+                    <p>Deliciosa carne casera cocida al carbón, tomate, lechuga, queso de hebra, queso amarillo, jamón, piña y papas.</p>
+                    <div class="price">$120 MXN</div>
+                    <button onclick="agregarAlCarrito('Hawaiana', 120)">Añadir a la orden</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-section">
+            <h2>Tu Orden</h2>
+            <ul id="cart-items">
+                <p class="empty-cart">Tu carrito está vacío.</p>
+            </ul>
+            <div class="total">Total: $<span id="total-price">0</span> MXN</div>
+
+            <h2>Datos de Envío</h2>
+            <div class="form-group">
+                <label for="nombre">Nombre de quien recibe:</label>
+                <input type="text" id="nombre" placeholder="Ej. Juan Pérez">
+            </div>
+            
+            <div class="form-group">
+                <label for="direccion">Ubicación detallada (Puedes enviar tu ubicación GPS por WhatsApp después):</label>
+                <textarea id="direccion" placeholder="Ej. Calle Madero #123, Col. Centro. Casa blanca con portón negro."></textarea>
+            </div>
+
+            <button class="btn-whatsapp" onclick="enviarPedido()">Enviar Orden por WhatsApp</button>
+        </div>
+    </main>
+
+    <script>
+        // Objeto para manejar las cantidades
+        let carrito = {
+            'Clásica': { precio: 100, cantidad: 0 },
+            'Hawaiana': { precio: 120, cantidad: 0 }
+        };
+
+        function agregarAlCarrito(producto, precio) {
+            carrito[producto].cantidad++;
+            actualizarInterfazCarrito();
+        }
+
+        function actualizarInterfazCarrito() {
+            const lista = document.getElementById('cart-items');
+            const totalElement = document.getElementById('total-price');
+            
+            lista.innerHTML = '';
+            let total = 0;
+            let itemsAgregados = 0;
+
+            for (let producto in carrito) {
+                if (carrito[producto].cantidad > 0) {
+                    itemsAgregados++;
+                    let subtotal = carrito[producto].cantidad * carrito[producto].precio;
+                    total += subtotal;
+                    
+                    let li = document.createElement('li');
+                    li.innerHTML = `<span>${carrito[producto].cantidad}x ${producto}</span> <span>$${subtotal}</span>`;
+                    lista.appendChild(li);
+                }
+            }
+
+            if (itemsAgregados === 0) {
+                lista.innerHTML = '<p class="empty-cart">Tu carrito está vacío.</p>';
+            }
+
+            totalElement.innerText = total;
+        }
+
+        function enviarPedido() {
+            let total = 0;
+            let resumenPedido = '';
+
+            for (let producto in carrito) {
+                if (carrito[producto].cantidad > 0) {
+                    let subtotal = carrito[producto].cantidad * carrito[producto].precio;
+                    total += subtotal;
+                    resumenPedido += `- ${carrito[producto].cantidad}x ${producto} ($${subtotal} MXN)\n`;
+                }
+            }
+
+            if (total === 0) {
+                alert("Por favor, añade al menos una hamburguesa a tu orden antes de enviar.");
+                return;
+            }
+
+            const nombre = document.getElementById('nombre').value;
+            const direccion = document.getElementById('direccion').value;
+
+            if (nombre.trim() === '' || direccion.trim() === '') {
+                alert("Por favor, llena tu nombre y dirección para el envío.");
+                return;
+            }
+
+            // Construir el mensaje para WhatsApp
+            let mensaje = `*¡Hola! Quiero hacer un pedido:* 🍔\n\n`;
+            mensaje += `*Cliente:* ${nombre}\n`;
+            mensaje += `*Mi Orden:*\n${resumenPedido}\n`;
+            mensaje += `*Total a pagar:* $${total} MXN\n\n`;
+            mensaje += `*Dirección de entrega:*\n${direccion}\n\n`;
+            mensaje += `_(Te enviaré mi ubicación actual de GPS en un momento)_`;
+
+            // Número con código de país de México (+52)
+            const numeroWhatsApp = "527831460012";
+            
+            // Codificar el texto para que los espacios y saltos de línea funcionen en la URL
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+            // Abrir WhatsApp en una nueva pestaña
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
